@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package test.internal.app1.api;
+
+import "google/api/annotations.proto";
+
+option go_package = "github.com/infinitas-plus/zw-go-kit/test/internal/app1/api;api";
+option java_multiple_files = true;
+option java_package = "test.internal.app1.api";
+
+
+service GeoAddress {
+
+    rpc SearchAddress (SearchAddressRequest) returns (MapAddressReply) {
+        option (google.api.http) = {
+            get: "/api/admin/geo/addresses/search"
+        };
+    }
+}
+
+message SearchAddressRequest {
+    string search_value = 1; // 搜索地址关键字
+}
+
+message MapAddress {
+    string map_address_id = 1; // 地址id
+    string formatted_address = 2; // 地址完整信息
+    string title = 3; // 地址名称
+    string location = 4; // 地址经纬度
+    string postal_code = 5; // 邮编
+    string geo_country_abbr = 6; // 国家码
+}
+message MapAddressReply {
+    repeated MapAddress addresses = 1; // 地址信息
+}

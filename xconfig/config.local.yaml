@@ -1,0 +1,52 @@
+bootstrap:
+  server:
+    enable_req_log: true
+    enable_trace: false
+    http:
+      addr: 0.0.0.0:8000
+      # ms
+      timeout: 5000
+    grpc:
+      addr: 0.0.0.0:8001
+      # ms
+      timeout: 5000
+
+  data:
+    database:
+      driver: mysql
+      dsn: "root:my-secret-pw-iAstCRj@tcp(macmini:3307)/pzs_test"
+    redis:
+      addr: 127.0.0.1:6379
+      db: 1
+      # ms
+      read_timeout: 5000
+      # ms
+      write_timeout: 5000
+      slave:
+        addr: 127.0.0.1:6379
+        db: 1
+        read_timeout: 5000
+        write_timeout: 5000
+
+  db_map:
+    zw_delivery:
+      database:
+        driver: mysql
+        dsn: "root:my-secret-pw-iAstCRj@tcp(macmini:3307)/pzs_test"
+    zw_common:
+      database:
+        driver: mysql
+        dsn: "root:my-secret-pw-iAstCRj@tcp(macmini:3307)/pzs_test"
+
+  pub_sub:
+    client:
+      url: ""
+    subs:
+      hello-word:
+        subscription_name: "test"
+        name: "test"
+        worker_nums: 10
+    pubs:
+      hello-word:
+        topic:
+

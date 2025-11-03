@@ -1,0 +1,53 @@
+bootstrap:
+  server:
+    enable_req_log: true
+    enable_trace: false
+    http:
+      addr: 0.0.0.0:8000
+      # ms
+      timeout: 5000
+    grpc:
+      addr: 0.0.0.0:8001
+      # ms
+      timeout: 5000
+  data:
+    database:
+      driver: mysql
+      dsn: "root:my-secret-pw-iAstCRj@tcp(macmini:3307)/pzs_test"
+    redis:
+      addr: 127.0.0.1:6379
+      db: 1
+      # ms
+      read_timeout: 5000
+      # ms
+      write_timeout: 5000
+      slave:
+        addr: 127.0.0.1:6379
+        db: 1
+        read_timeout: 5000
+        write_timeout: 5000
+
+  pub_sub:
+    client:
+      url: "pulsar://10.10.10.218:6650"
+    subs:
+      hello-world:
+        topic: "test-pzs"
+        subscription_name: "test-pzs"
+        name: "test"
+        worker_nums: 10
+    pubs:
+      hello-world:
+        topic: "test-pzs"
+
+sign:
+  enable: true
+  access_key:
+    xxx: xxxx
+
+jwt:
+  enable: true
+  secret: xxx
+  skip_path_template:
+    - xxx
+    - ccc2

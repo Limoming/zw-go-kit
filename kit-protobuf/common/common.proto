@@ -1,0 +1,217 @@
+syntax = "proto3";
+
+package common;
+
+import "protoc-gen-openapiv2/options/annotations.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/infinitas-plus/zw-go-kit/kit-protobuf/common";
+
+message OkReply {
+    bool result = 1;
+    string message = 2;
+}
+
+// I18nResource 国际化资源
+message I18nResource {
+    string zh = 1; // 中文
+    string en = 2; // 英文
+}
+
+// I18nResourceBool 国际化资源
+message I18nResourceBool {
+    bool zh = 1; // 中文
+    bool en = 2; // 英文
+}
+
+message NoRequest {
+
+}
+message IdRequest {
+    string id = 1 [(openapi.field) = {description: "id", required: "true"}]; // id
+}
+message IdsRequest {
+    repeated string ids = 1 [(openapi.field) = {description: "ids", required: "true"}]; // ids
+}
+message SearchRequest {
+    string search_val = 1 [(openapi.field) = {description: "搜索内容", required: "false"}]; // 搜索内容
+}
+message CitySearchRequest {
+    string city_id = 1 [(openapi.field) = {description: "城市id", required: "true"}]; // 城市id
+    string search_val = 2 [(openapi.field) = {description: "搜索内容", required: "false"}]; // 搜索内容
+}
+
+message IdTextData {
+    string id = 1;
+    string text = 2;
+}
+// IdTextDataReply 简单列表
+message IdTextDataReply {
+    repeated IdTextData data = 1;
+}
+
+message IdInt32TextData {
+    int32 id = 1;
+    string text = 2;
+}
+// IdInt32TextDataReply 简单列表
+message IdInt32TextDataReply {
+    repeated IdInt32TextData data = 1;
+}
+
+message IdUInt32TextData {
+    uint32 id = 1;
+    string text = 2;
+}
+// IdUInt32TextDataReply 简单列表
+message IdUInt32TextDataReply {
+    repeated IdUInt32TextData data = 1;
+}
+
+message IdDoubleTextData {
+    double id = 1;
+    string text = 2;
+}
+// IdDoubleTextDataReply 简单列表
+message IdDoubleTextDataReply {
+    repeated IdDoubleTextData data = 1;
+}
+
+message SelectIntTextData {
+    int32 id = 1 [(openapi.field) = {description: "id"}]; // id
+    string text = 2 [(openapi.field) = {description: "文案"}]; // 文案
+    bool is_selected = 3 [(openapi.field) = {description: "是否选中"}]; // 是否选中
+    bool is_recommend = 4 [(openapi.field) = {description: "是否推荐"}]; // 是否推荐
+}
+
+// Language 语言
+message Language {
+    string key = 1 [(openapi.field) = {description: "语言key", required: "true"}]; // 语言key
+    string text = 2 [(openapi.field) = {description: "语言名称", required: "true"}]; // 语言名称
+}
+// 标记信息
+message SpanMarkerContext {
+    string context = 1 [(openapi.field) = {description: "内容", required: "false"}]; // 内容
+    repeated SpanMarker markers = 2 [(openapi.field) = {description: "标记", required: "false"}]; // 标记
+}
+// 标记
+message SpanMarker {
+    string text = 1 [(openapi.field) = {description: "标记文本", required: "false"}]; //标记文本
+    string color = 2 [(openapi.field) = {description: "文字颜色", required: "false"}]; //文字颜色
+    uint32 font_size = 3 [(openapi.field) = {description: "字体大小", required: "false"}]; //字体大小
+    string font_weight = 4 [(openapi.field) = {description: "字体宽度BOLD, MEDIUM, REGULAR", required: "false"}]; //字体宽度 BOLD, MEDIUM, REGULAR
+    bool has_under_line = 5 [(openapi.field) = {description: "下划线", required: "false"}]; //下划线
+    bool has_del_line = 6 [(openapi.field) = {description: "删除线", required: "false"}]; //删除线
+    string corner_mark = 7 [(openapi.field) = {description: "角标", required: "false"}]; //角标
+}
+
+
+message ButtonMarker {
+    string title = 1 [(openapi.field) = {description: "名称"}]; // 名称
+    string title_color = 2 [(openapi.field) = {description: "名称字体颜色"}]; // 名称字体颜色
+    string bg_color = 3 [(openapi.field) = {description: "背景颜色"}]; // 背景颜色
+    string border_color = 4 [(openapi.field) = {description: "边框颜色"}]; // 边框颜色
+}
+
+// 按钮
+message ButtonInfo {
+    string btn_type = 1 [(openapi.field) = {description: "按钮类型"}]; // 按钮类型
+    string btn_text = 2 [(openapi.field) = {description: "按钮文本"}];//按钮文本
+    string btn_color = 3 [(openapi.field) = {description: "按钮颜色"}];//按钮颜色
+}
+
+message ButtonUrl {
+    string btn_type = 1 [(openapi.field) = {description: "按钮类型"}]; // 按钮类型
+    string btn_text = 2 [(openapi.field) = {description: "按钮文本"}];//按钮文本
+    string btn_url = 3 [(openapi.field) = {description: "跳转地址"}]; // 跳转地址
+}
+
+message LabelInfo {
+    string info = 1 [(openapi.field) = {description: "label显示信息"}]; //label显示信息
+    string color = 2 [(openapi.field) = {description: "info 字段的颜色信息"}]; //info 字段的颜色信息
+}
+
+message ItemButtonInfo {
+    string title = 1 [(openapi.field) = {description: "标题"}]; // 标题
+    string title_color = 2 [(openapi.field) = {description: "标题颜色"}]; // 标题颜色
+    string text = 3 [(openapi.field) = {description: "文案"}]; // 文案
+    string text_color = 4 [(openapi.field) = {description: "文案颜色"}]; // 文案颜色
+    string url = 5 [(openapi.field) = {description: "跳转地址"}]; // 跳转地址
+}
+
+message ItemText {
+    string left_text = 1 [(openapi.field) = {description: "左边文字"}]; // 左边文字
+    string right_text = 2 [(openapi.field) = {description: "右边文字"}]; // 右边文字
+    repeated ItemText items = 3 [(openapi.field) = {description: "子类文字"}]; // 子类文字
+}
+
+message TitleText {
+    string title = 1 [(openapi.field) = {description: "标题"}]; // 标题
+    string text = 2 [(openapi.field) = {description: "内容"}]; // 内容
+    repeated TitleText extra = 3 [(openapi.field) = {description: "内容"}]; // 内容
+    uint32 sort = 4 [(openapi.field) = {description: "排序字段"}]; // 排序字段
+}
+
+message IamApplicationPermissionRequest {
+    string application_id = 1 [(openapi.field) = {description: "应用id"}]; // 应用id
+    string group = 2 [(openapi.field) = {description: "应用分组"}]; // 应用分组
+}
+message IamPermission {
+    string permission_id = 1 [(openapi.field) = {description: "权限id"}]; // 权限id
+    string name = 2 [(openapi.field) = {description: "权限名称"}]; // 权限名称
+    repeated string tags = 3 [(openapi.field) = {description: "权限标签"}]; // 权限标签
+    reserved 4;
+    repeated IamPermission children = 5 [(openapi.field) = {description: "子权限"}]; // 子权限
+}
+message IamApplicationPermissionReply {
+    string application_id = 1 [(openapi.field) = {description: "应用id"}]; // 应用id
+    string group = 2 [(openapi.field) = {description: "应用分组"}]; // 应用分组
+    repeated IamPermission permissions = 3 [(openapi.field) = {description: "权限"}]; // 权限
+}
+message IamApplicationScopeRequest {
+    string application_id = 1 [(openapi.field) = {description: "应用id"}]; // 应用id
+}
+message IamApplicationScope {
+    string scope_id = 1 [(openapi.field) = {description: "范围id"}]; // 范围id
+    string scope_name = 2 [(openapi.field) = {description: "范围名称"}]; // 范围名称
+    string scope_type = 3 [(openapi.field) = {description: "范围类型"}]; // 范围类型
+    reserved 4;
+    repeated IamApplicationScope children = 5 [(openapi.field) = {description: "范围"}]; // 范围
+}
+message IamApplicationScopeReply {
+    string application_id = 1 [(openapi.field) = {description: "应用id"}]; // 应用id
+    repeated IamApplicationScope scopes = 2 [(openapi.field) = {description: "应用范围"}]; // 应用范围
+}
+
+message IamApplicationLogRequest {
+    string application_id = 1 [(openapi.field) = {description: "应用id"}]; // 应用id
+}
+message IamApplicationLog {
+    string type_id = 1 [(openapi.field) = {description: "日志类型id"}]; // 日志类型id
+    string name = 2 [(openapi.field) = {description: "日志类型名称"}]; // 日志类型名称
+    repeated IamApplicationLog children = 3 [(openapi.field) = {description: "子日志"}]; // 子日志
+}
+message IamApplicationLogReply {
+    string application_id = 1 [(openapi.field) = {description: "应用id"}]; // 应用id
+    repeated IamApplicationLog groups = 2 [(openapi.field) = {description: "应用日志"}]; // 应用日志
+}
+
+message TimeSlot {
+    string start_time = 1 [(openapi.field) = {description: "开始时间"}, (validate.rules).string = {pattern: "\\d{2}:\\d{2}"}];
+    string end_time = 2 [(openapi.field) = {description: "结束时间"}, (validate.rules).string = {pattern: "\\d{2}:\\d{2}"}];
+}
+message DateSlot {
+    string start_date = 1 [(openapi.field) = {description: "开始日期", required: "true"}, (validate.rules).string = {pattern: "\\d{4}-\\d{2}-\\d{2}"}];
+    string end_date = 2 [(openapi.field) = {description: "结束日期", required: "true"}, (validate.rules).string = {pattern: "\\d{4}-\\d{2}-\\d{2}"}];
+}
+message DateTimeSlot {
+    string start_time = 1 [(openapi.field) = {description: "开始时间", required: "true"}, (validate.rules).string = {pattern: "\\d{2}:\\d{2}"}];
+    string end_time = 2 [(openapi.field) = {description: "结束时间", required: "true"}, (validate.rules).string = {pattern: "\\d{2}:\\d{2}"}];
+    optional DateSlot date_slot = 3 [(openapi.field) = {description: "日期"}]; // 日期
+    string type = 4 [(openapi.field) = {description: "类型 TimeSlot时间段 TimeDateSlot时间段+日期 DateTimeSlot连续时间"}]; // 类型
+}
+message DateManyTimeSlot {
+    string start_date = 1 [(openapi.field) = {description: "开始日期", required: "true"}, (validate.rules).string = {pattern: "\\d{4}-\\d{2}-\\d{2}"}];
+    string end_date = 2 [(openapi.field) = {description: "结束日期", required: "true"}, (validate.rules).string = {pattern: "\\d{4}-\\d{2}-\\d{2}"}];
+    repeated TimeSlot time_slots = 3 [(openapi.field) = {description: "时间段"}]; // 时间段
+}
